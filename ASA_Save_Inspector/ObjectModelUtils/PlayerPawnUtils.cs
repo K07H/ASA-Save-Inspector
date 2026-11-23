@@ -108,13 +108,25 @@ namespace ASA_Save_Inspector.ObjectModel
 
         public DateTime? LastEnterStasisTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime); }
+            get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime, true); }
+            private set { }
+        }
+
+        public string? LastEnterStasisTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
         public DateTime? LastTimeUpdatedCharacterStatusComponentReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastTimeUpdatedCharacterStatusComponent); }
+            get { return Utils.GetDateTimeFromGameTime(LastTimeUpdatedCharacterStatusComponent, true); }
+            private set { }
+        }
+
+        public string? LastTimeUpdatedCharacterStatusComponentRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastTimeUpdatedCharacterStatusComponent, true); }
             private set { }
         }
 
@@ -124,9 +136,21 @@ namespace ASA_Save_Inspector.ObjectModel
             private set { }
         }
 
+        public string? OriginalCreationTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(OriginalCreationTime); }
+            private set { }
+        }
+
         public DateTime? SavedLastTimeHadControllerReadable
         {
             get { return Utils.GetDateTimeFromGameTime(SavedLastTimeHadController); }
+            private set { }
+        }
+
+        public string? SavedLastTimeHadControllerRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(SavedLastTimeHadController); }
             private set { }
         }
 

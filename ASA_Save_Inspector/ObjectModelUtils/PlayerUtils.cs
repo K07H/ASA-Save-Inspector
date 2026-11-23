@@ -171,13 +171,25 @@ namespace ASA_Save_Inspector.ObjectModel
 
         public DateTime? LastTimeDiedToEnemyTeamReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastTimeDiedToEnemyTeam); }
+            get { return Utils.GetDateTimeFromGameTime(LastTimeDiedToEnemyTeam, true); }
+            private set { }
+        }
+
+        public string? LastTimeDiedToEnemyTeamRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastTimeDiedToEnemyTeam, true); }
             private set { }
         }
 
         public DateTime? LoginTimeReadable
         {
             get { return Utils.GetDateTimeFromGameTime(LoginTime); }
+            private set { }
+        }
+
+        public string? LoginTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LoginTime); }
             private set { }
         }
 

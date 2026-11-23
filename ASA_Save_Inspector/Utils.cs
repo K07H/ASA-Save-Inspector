@@ -851,14 +851,110 @@ namespace ASA_Save_Inspector
 
         public static string GetInGameDateTimeStr() => $"Day {(SettingsPage._saveFileData?.CurrentDay != null && SettingsPage._saveFileData.CurrentDay.HasValue ? SettingsPage._saveFileData.CurrentDay.Value.ToString(CultureInfo.InvariantCulture) : "0")}, {GetInGameTimeStr()}";
 
-        public static DateTime? GetDateTimeFromGameTime(double? gameTime)
+        // Tolerance used by "pastOnly": a past event cannot be after the save.
+        private const double PAST_ONLY_TOLERANCE_SECONDS = 1.0d;
+
+        /// <summary>Returns the offset (in seconds) between a game time and the save, or null if the game time is not a usable timestamp:
+        /// not set, 0 or negative ("never" values used by the game, ex: TimeOfLastFeeding = -1000, TimeOfLastHarvest = -10000), not finite,
+        /// or (if pastOnly) after the save, which is impossible for a past event (ex: LastSpoilingTime "24 years after the save").</summary>
+        private static double? GetOffsetFromSave(double? gameTime, bool pastOnly)
         {
-            DateTime? ret = null;
-            if (gameTime != null && gameTime.HasValue && SettingsPage._saveFileData != null &&
-                SettingsPage._saveFileData.SaveDateTime != null && SettingsPage._saveFileData.SaveDateTime.HasValue &&
-                SettingsPage._saveFileData.GameTime != null && SettingsPage._saveFileData.GameTime.HasValue)
-                ret = SettingsPage._saveFileData.SaveDateTime.Value.AddSeconds(gameTime.Value - SettingsPage._saveFileData.GameTime.Value);
-            return ret;
+            if (gameTime == null || !gameTime.HasValue || gameTime.Value <= 0.0d || double.IsNaN(gameTime.Value) || double.IsInfinity(gameTime.Value))
+                return null;
+            double? saveGameTime = SettingsPage._saveFileData?.GameTime;
+            if (saveGameTime == null || !saveGameTime.HasValue)
+                return null;
+            double offset = gameTime.Value - saveGameTime.Value;
+            if (pastOnly && offset > PAST_ONLY_TOLERANCE_SECONDS)
+                return null;
+            return offset;
+        }
+
+        /// <summary>Returns SaveDateTime + offset, or null if SaveDateTime is unknown or if the result is out of the DateTime range.</summary>
+        private static DateTime? GetDateTimeFromOffset(double? offset)
+        {
+            DateTime? saveDateTime = SettingsPage._saveFileData?.SaveDateTime;
+            if (offset == null || !offset.HasValue || saveDateTime == null || !saveDateTime.HasValue)
+                return null;
+            try { return saveDateTime.Value.AddSeconds(offset.Value); }
+            catch (ArgumentOutOfRangeException) { return null; } // Absurd value (ex: timestamp from another map): nothing is displayed.
+        }
+
+        /// <summary>Converts a game time (timestamp of this map) into a real date.</summary>
+        public static DateTime? GetDateTimeFromGameTime(double? gameTime, bool pastOnly = false) => GetDateTimeFromOffset(GetOffsetFromSave(gameTime, pastOnly));
+
+        /// <summary>Converts a duration counted from the save (ex: remaining fuel time) into a real date.</summary>
+        public static DateTime? GetDateTimeFromDuration(double? duration)
+        {
+            if (duration == null || !duration.HasValue || duration.Value < 0.0d || double.IsNaN(duration.Value) || double.IsInfinity(duration.Value))
+                return null;
+            return GetDateTimeFromOffset(duration.Value);
+        }
+
+        private static readonly (long Seconds, string SingularKey, string PluralKey)[] _relativeTimeUnits = new (long, string, string)[]
+        {
+            (86400L, "RelativeTime_Day", "RelativeTime_Days"),
+            (3600L, "RelativeTime_Hour", "RelativeTime_Hours"),
+            (60L, "RelativeTime_Minute", "RelativeTime_Minutes"),
+            (1L, "RelativeTime_Second", "RelativeTime_Seconds")
+        };
+
+        /// <summary>Formats an offset from the save, in seconds ("In 3 minutes", "In 29 minutes and 12 seconds", "2 hours ago", "Now", ...).</summary>
+        private static string FormatRelativeOffset(double offset)
+        {
+            long totalSeconds = (long)Math.Round(Math.Min(Math.Abs(offset), (double)long.MaxValue / 2.0d));
+            if (totalSeconds < 1L)
+                return ASILang.Get("RelativeTime_Now");
+
+            CultureInfo culture = ASILang.GetCultureInfo();
+            List<string> parts = new List<string>(2);
+            long remaining = totalSeconds;
+            // First non-zero unit, and the next unit if it is not zero.
+            for (int i = 0; i < _relativeTimeUnits.Length && parts.Count < 2; i++)
+            {
+                long value = remaining / _relativeTimeUnits[i].Seconds;
+                remaining %= _relativeTimeUnits[i].Seconds;
+                if (value <= 0L)
+                {
+                    if (parts.Count > 0)
+                        break; // Only consecutive units ("3 days" instead of "3 days and 5 minutes").
+                    continue;
+                }
+                string key = (value == 1L ? _relativeTimeUnits[i].SingularKey : _relativeTimeUnits[i].PluralKey);
+                parts.Add(ASILang.Get(key).Replace("#NB#", value.ToString("N0", culture), StringComparison.InvariantCulture));
+            }
+
+            string duration = (parts.Count >= 2
+                ? ASILang.Get("RelativeTime_And").Replace("#FIRST#", parts[0], StringComparison.InvariantCulture).Replace("#SECOND#", parts[1], StringComparison.InvariantCulture)
+                : parts[0]);
+            return ASILang.Get(offset > 0.0d ? "RelativeTime_In" : "RelativeTime_Ago").Replace("#DURATION#", duration, StringComparison.InvariantCulture);
+        }
+
+        /// <summary>Returns a game time (timestamp of this map) as an offset relative to the moment of the save (ex: "In 3 minutes", "2 hours ago").
+        /// Returns null for values that are not usable timestamps, or if no save is loaded.</summary>
+        public static string? GetRelativeTimeStrFromGameTime(double? gameTime, bool pastOnly = false)
+        {
+            double? offset = GetOffsetFromSave(gameTime, pastOnly);
+            return (offset != null && offset.HasValue ? FormatRelativeOffset(offset.Value) : null);
+        }
+
+        /// <summary>Returns a duration counted from the save (for example remaining fuel time) as a relative offset.</summary>
+        public static string? GetRelativeTimeStrFromDuration(double? duration)
+        {
+            if (duration == null || !duration.HasValue || duration.Value < 0.0d || double.IsNaN(duration.Value) || double.IsInfinity(duration.Value))
+                return null;
+            return FormatRelativeOffset(duration.Value);
+        }
+
+        /// <summary>True if a game time is too small to be a timestamp of this map: less than one day of game time, while the world is
+        /// more than two days old (ex: LastSpoilingTime = 4800 or 60000 on Genesis, which is 2 440 days old). These values are durations
+        /// or default values, not dates. On a brand new world (less than two days old), nothing is considered too small.</summary>
+        public static bool IsTooSmallToBeGameTime(double? gameTime)
+        {
+            const double ONE_DAY = 86400.0d;
+            double? saveGameTime = SettingsPage._saveFileData?.GameTime;
+            return gameTime != null && gameTime.HasValue && gameTime.Value < ONE_DAY &&
+                saveGameTime != null && saveGameTime.HasValue && saveGameTime.Value >= 2.0d * ONE_DAY;
         }
 
         public static void ClearAllPagesFilters()

@@ -595,7 +595,15 @@ namespace ASA_Save_Inspector.Pages
 
         private Func<T, object?> GetSortKey(string? cleanName)
         {
-            PropertyInfo? prop = Utils.GetProperty(typeof(T), GetPropertyNameFromCleanName(cleanName));
+            string? propertyName = GetPropertyNameFromCleanName(cleanName);
+            // "...Relative" columns are texts ("In 3 minutes", "2 hours ago"): sort them by raw game time instead.
+            if (propertyName != null && propertyName.EndsWith("Relative", StringComparison.Ordinal))
+            {
+                PropertyInfo? rawProp = Utils.GetProperty(typeof(T), propertyName.Substring(0, propertyName.Length - "Relative".Length));
+                if (rawProp != null && (rawProp.PropertyType == typeof(double?) || rawProp.PropertyType == typeof(double)))
+                    return o => rawProp.GetValue(o);
+            }
+            PropertyInfo? prop = Utils.GetProperty(typeof(T), propertyName);
             if (prop == null)
                 return _ => null;
             return o => prop.GetValue(o);

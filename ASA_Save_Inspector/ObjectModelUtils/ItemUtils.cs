@@ -138,37 +138,77 @@ namespace ASA_Save_Inspector.ObjectModel
 
         public DateTime? CreationTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(CreationTime); }
+            get { return Utils.GetDateTimeFromGameTime(CreationTime, true); }
+            private set { }
+        }
+
+        public string? CreationTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(CreationTime, true); }
             private set { }
         }
 
         public DateTime? LastAutoDurabilityDecreaseTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastAutoDurabilityDecreaseTime); }
+            get { return Utils.GetDateTimeFromGameTime(LastAutoDurabilityDecreaseTime, true); }
+            private set { }
+        }
+
+        public string? LastAutoDurabilityDecreaseTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastAutoDurabilityDecreaseTime, true); }
             private set { }
         }
 
         public DateTime? LastEnterStasisTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime); }
+            get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
+        public string? LastEnterStasisTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastEnterStasisTime, true); }
+            private set { }
+        }
+
+        /// <summary>LastSpoilingTime is not a date for engrams and blueprints (recipes, not real items), nor when it is too small to be
+        /// a timestamp of this map (ex: 4800, 7200 or 60000: durations or default values, found on real items whose NextSpoilingTime is valid).</summary>
+        private bool IsLastSpoilingTimeUsable() => !(bIsEngram == true || bIsBlueprint == true) && !Utils.IsTooSmallToBeGameTime(LastSpoilingTime);
+
         public DateTime? LastSpoilingTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastSpoilingTime); }
+            get { return (IsLastSpoilingTimeUsable() ? Utils.GetDateTimeFromGameTime(LastSpoilingTime, true) : null); }
+            private set { }
+        }
+
+        public string? LastSpoilingTimeRelative
+        {
+            get { return (IsLastSpoilingTimeUsable() ? Utils.GetRelativeTimeStrFromGameTime(LastSpoilingTime, true) : null); }
             private set { }
         }
 
         public DateTime? LastTorchDurabilityLossTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastTorchDurabilityLossTime); }
+            get { return Utils.GetDateTimeFromGameTime(LastTorchDurabilityLossTime, true); }
+            private set { }
+        }
+
+        public string? LastTorchDurabilityLossTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastTorchDurabilityLossTime, true); }
             private set { }
         }
 
         public DateTime? LastUseTimeReadable
         {
-            get { return Utils.GetDateTimeFromGameTime(LastUseTime); }
+            get { return Utils.GetDateTimeFromGameTime(LastUseTime, true); }
+            private set { }
+        }
+
+        public string? LastUseTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(LastUseTime, true); }
             private set { }
         }
 
@@ -178,15 +218,33 @@ namespace ASA_Save_Inspector.ObjectModel
             private set { }
         }
 
+        public string? NextCraftCompletionTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(NextCraftCompletionTime); }
+            private set { }
+        }
+
         public DateTime? NextSpoilingTimeReadable
         {
             get { return Utils.GetDateTimeFromGameTime(NextSpoilingTime); }
             private set { }
         }
 
+        public string? NextSpoilingTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(NextSpoilingTime); }
+            private set { }
+        }
+
         public DateTime? OriginalCreationTimeReadable
         {
             get { return Utils.GetDateTimeFromGameTime(OriginalCreationTime); }
+            private set { }
+        }
+
+        public string? OriginalCreationTimeRelative
+        {
+            get { return Utils.GetRelativeTimeStrFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
