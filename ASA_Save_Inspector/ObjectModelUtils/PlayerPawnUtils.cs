@@ -106,49 +106,49 @@ namespace ASA_Save_Inspector.ObjectModel
             private set { }
         }
 
-        public DateTime? LastEnterStasisTimeReadable
+        public DateTime? LastEnterStasisTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
-        public string? LastEnterStasisTimeRelative
+        public string? LastEnterStasisTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
-        public DateTime? LastTimeUpdatedCharacterStatusComponentReadable
+        public DateTime? LastTimeUpdatedCharacterStatusComponent_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastTimeUpdatedCharacterStatusComponent, true); }
             private set { }
         }
 
-        public string? LastTimeUpdatedCharacterStatusComponentRelative
+        public string? LastTimeUpdatedCharacterStatusComponent_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastTimeUpdatedCharacterStatusComponent, true); }
             private set { }
         }
 
-        public DateTime? OriginalCreationTimeReadable
+        public DateTime? OriginalCreationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
-        public string? OriginalCreationTimeRelative
+        public string? OriginalCreationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
-        public DateTime? SavedLastTimeHadControllerReadable
+        public DateTime? SavedLastTimeHadController_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(SavedLastTimeHadController); }
             private set { }
         }
 
-        public string? SavedLastTimeHadControllerRelative
+        public string? SavedLastTimeHadController_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(SavedLastTimeHadController); }
             private set { }

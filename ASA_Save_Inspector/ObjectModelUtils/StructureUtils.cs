@@ -129,313 +129,313 @@ namespace ASA_Save_Inspector.ObjectModel
             private set { }
         }
 
-        public DateTime? ActivatedAtTimeReadable
+        public DateTime? ActivatedAtTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(ActivatedAtTime); }
             private set { }
         }
 
-        public string? ActivatedAtTimeRelative
+        public string? ActivatedAtTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(ActivatedAtTime); }
             private set { }
         }
 
-        public DateTime? CropRefreshTimeCacheReadable
+        public DateTime? CropRefreshTimeCache_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(CropRefreshTimeCache); }
             private set { }
         }
 
-        public string? CropRefreshTimeCacheRelative
+        public string? CropRefreshTimeCache_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(CropRefreshTimeCache); }
             private set { }
         }
 
-        public DateTime? CurrentFuelTimeCacheReadable
+        public DateTime? CurrentFuelTimeCache_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromDuration(CurrentFuelTimeCache); }
             private set { }
         }
 
-        public string? CurrentFuelTimeCacheRelative
+        public string? CurrentFuelTimeCache_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromDuration(CurrentFuelTimeCache); }
             private set { }
         }
 
-        public DateTime? LastActivatedTimeReadable
+        public DateTime? LastActivatedTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastActivatedTime, true); }
             private set { }
         }
 
-        public string? LastActivatedTimeRelative
+        public string? LastActivatedTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastActivatedTime, true); }
             private set { }
         }
 
-        public DateTime? LastAppliedEffectTimeReadable
+        public DateTime? LastAppliedEffectTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastAppliedEffectTime, true); }
             private set { }
         }
 
-        public string? LastAppliedEffectTimeRelative
+        public string? LastAppliedEffectTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastAppliedEffectTime, true); }
             private set { }
         }
 
-        public DateTime? LastAttachedDinoTimeReadable
+        public DateTime? LastAttachedDinoTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastAttachedDinoTime, true); }
             private set { }
         }
 
-        public string? LastAttachedDinoTimeRelative
+        public string? LastAttachedDinoTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastAttachedDinoTime, true); }
             private set { }
         }
 
-        public DateTime? LastAutoDurabilityDecreaseTimeReadable
+        public DateTime? LastAutoDurabilityDecreaseTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastAutoDurabilityDecreaseTime, true); }
             private set { }
         }
 
-        public string? LastAutoDurabilityDecreaseTimeRelative
+        public string? LastAutoDurabilityDecreaseTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastAutoDurabilityDecreaseTime, true); }
             private set { }
         }
 
-        public DateTime? LastCheckedFuelTimeReadable
+        public DateTime? LastCheckedFuelTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastCheckedFuelTime, true); }
             private set { }
         }
 
-        public string? LastCheckedFuelTimeRelative
+        public string? LastCheckedFuelTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastCheckedFuelTime, true); }
             private set { }
         }
 
-        public DateTime? LastCropRefreshTimeReadable
+        public DateTime? LastCropRefreshTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastCropRefreshTime, true); }
             private set { }
         }
 
-        public string? LastCropRefreshTimeRelative
+        public string? LastCropRefreshTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastCropRefreshTime, true); }
             private set { }
         }
 
-        public DateTime? LastDamagedAtTimeReadable
+        public DateTime? LastDamagedAtTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastDamagedAtTime, true); }
             private set { }
         }
 
-        public string? LastDamagedAtTimeRelative
+        public string? LastDamagedAtTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastDamagedAtTime, true); }
             private set { }
         }
 
-        public DateTime? LastDeactivatedTimeReadable
+        public DateTime? LastDeactivatedTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastDeactivatedTime, true); }
             private set { }
         }
 
-        public string? LastDeactivatedTimeRelative
+        public string? LastDeactivatedTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastDeactivatedTime, true); }
             private set { }
         }
 
-        public DateTime? LastEnterStasisTimeReadable
+        public DateTime? LastEnterStasisTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
-        public string? LastEnterStasisTimeRelative
+        public string? LastEnterStasisTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
-        public DateTime? LastFireTimeReadable
+        public DateTime? LastFireTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastFireTime, true); }
             private set { }
         }
 
-        public string? LastFireTimeRelative
+        public string? LastFireTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastFireTime, true); }
             private set { }
         }
 
-        public DateTime? LastHarvestedTimeReadable
+        public DateTime? LastHarvestedTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastHarvestedTime, true); }
             private set { }
         }
 
-        public string? LastHarvestedTimeRelative
+        public string? LastHarvestedTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastHarvestedTime, true); }
             private set { }
         }
 
-        public DateTime? LastInAllyRangeTimeSerializedReadable
+        public DateTime? LastInAllyRangeTimeSerialized_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastInAllyRangeTimeSerialized, true); }
             private set { }
         }
 
-        public string? LastInAllyRangeTimeSerializedRelative
+        public string? LastInAllyRangeTimeSerialized_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastInAllyRangeTimeSerialized, true); }
             private set { }
         }
 
-        public DateTime? LastInventoryRefreshTimeReadable
+        public DateTime? LastInventoryRefreshTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastInventoryRefreshTime, true); }
             private set { }
         }
 
-        public string? LastInventoryRefreshTimeRelative
+        public string? LastInventoryRefreshTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastInventoryRefreshTime, true); }
             private set { }
         }
 
-        public DateTime? LastLongReloadStartTimeReadable
+        public DateTime? LastLongReloadStartTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastLongReloadStartTime, true); }
             private set { }
         }
 
-        public string? LastLongReloadStartTimeRelative
+        public string? LastLongReloadStartTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastLongReloadStartTime, true); }
             private set { }
         }
 
-        public DateTime? NetDestructionTimeReadable
+        public DateTime? NetDestructionTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NetDestructionTime); }
             private set { }
         }
 
-        public string? NetDestructionTimeRelative
+        public string? NetDestructionTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NetDestructionTime); }
             private set { }
         }
 
-        public DateTime? NetOrigCreationTimeReadable
+        public DateTime? NetOrigCreationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NetOrigCreationTime); }
             private set { }
         }
 
-        public string? NetOrigCreationTimeRelative
+        public string? NetOrigCreationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NetOrigCreationTime); }
             private set { }
         }
 
-        public DateTime? NextAllowedUseTimeReadable
+        public DateTime? NextAllowedUseTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NextAllowedUseTime); }
             private set { }
         }
 
-        public string? NextAllowedUseTimeRelative
+        public string? NextAllowedUseTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NextAllowedUseTime); }
             private set { }
         }
 
-        public DateTime? NextBoostActivationTimeReadable
+        public DateTime? NextBoostActivationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NextBoostActivationTime); }
             private set { }
         }
 
-        public string? NextBoostActivationTimeRelative
+        public string? NextBoostActivationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NextBoostActivationTime); }
             private set { }
         }
 
-        public DateTime? NextBoostDeactivationTimeReadable
+        public DateTime? NextBoostDeactivationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NextBoostDeactivationTime); }
             private set { }
         }
 
-        public string? NextBoostDeactivationTimeRelative
+        public string? NextBoostDeactivationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NextBoostDeactivationTime); }
             private set { }
         }
 
-        public DateTime? OriginalCreationTimeReadable
+        public DateTime? OriginalCreationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
-        public string? OriginalCreationTimeRelative
+        public string? OriginalCreationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
-        public DateTime? OriginalRespecStartTimeReadable
+        public DateTime? OriginalRespecStartTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(OriginalRespecStartTime); }
             private set { }
         }
 
-        public string? OriginalRespecStartTimeRelative
+        public string? OriginalRespecStartTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(OriginalRespecStartTime); }
             private set { }
         }
 
-        public DateTime? PreventCryopodDeploymentTilTimeReadable
+        public DateTime? PreventCryopodDeploymentTilTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(PreventCryopodDeploymentTilTime); }
             private set { }
         }
 
-        public string? PreventCryopodDeploymentTilTimeRelative
+        public string? PreventCryopodDeploymentTilTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(PreventCryopodDeploymentTilTime); }
             private set { }
         }
 
-        public DateTime? timeStateStartedReadable
+        public DateTime? timeStateStarted_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(timeStateStarted); }
             private set { }
         }
 
-        public string? timeStateStartedRelative
+        public string? timeStateStarted_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(timeStateStarted); }
             private set { }

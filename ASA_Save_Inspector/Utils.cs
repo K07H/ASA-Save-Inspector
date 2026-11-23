@@ -957,6 +957,66 @@ namespace ASA_Save_Inspector
                 saveGameTime != null && saveGameTime.HasValue && saveGameTime.Value >= 2.0d * ONE_DAY;
         }
 
+        #region LEGACY MIGRATION
+
+        // LEGACY MIGRATION - added in November 2026 (ASI v4.1).
+        // The time properties "...Readable" (and the misspelled "BabyNextCuddleTimeReadble") were renamed "..._AbsoluteTimeApprox".
+        // Users files can still contain the old names: columns presets (*_columns.json), columns order (*_columns_order.json)
+        // and saved search queries (*_search_queries.json).
+        // The old names are converted when these files are loaded, and the files are written with the new names at their next save.
+        // THIS CODE CAN BE REMOVED IN THE FUTURE, once every user's data has been migrated: for example in one year, around November 2027.
+
+        private static readonly object _legacyPropertyNamesLock = new object();
+        private static Dictionary<string, string>? _legacyPropertyNames = null;
+
+        private static Dictionary<string, string> BuildLegacyPropertyNames()
+        {
+            const string absoluteTimeSuffix = "_AbsoluteTimeApprox";
+            const string relativeTimeSuffix = "_ExactRelativeTime";
+            Dictionary<string, string> result = new Dictionary<string, string>(StringComparer.Ordinal);
+            PropertyInfo[][] allProperties = new PropertyInfo[][]
+            {
+                typeof(ASA_Save_Inspector.ObjectModel.Dino).GetProperties(BindingFlags.Public | BindingFlags.Instance),
+                typeof(ASA_Save_Inspector.ObjectModel.Item).GetProperties(BindingFlags.Public | BindingFlags.Instance),
+                typeof(ASA_Save_Inspector.ObjectModel.Structure).GetProperties(BindingFlags.Public | BindingFlags.Instance),
+                typeof(ASA_Save_Inspector.ObjectModel.PlayerPawn).GetProperties(BindingFlags.Public | BindingFlags.Instance),
+                typeof(ASA_Save_Inspector.ObjectModel.Player).GetProperties(BindingFlags.Public | BindingFlags.Instance),
+                typeof(ASA_Save_Inspector.ObjectModel.Tribe).GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            };
+            foreach (PropertyInfo[] properties in allProperties)
+                foreach (PropertyInfo prop in properties)
+                {
+                    string name = prop.Name;
+                    if (name.EndsWith(absoluteTimeSuffix, StringComparison.Ordinal))
+                    {
+                        string baseName = name.Substring(0, name.Length - absoluteTimeSuffix.Length);
+                        result[baseName + "Readable"] = name;
+                    }
+                    else if (name.EndsWith(relativeTimeSuffix, StringComparison.Ordinal))
+                        result[name.Substring(0, name.Length - relativeTimeSuffix.Length) + "Relative"] = name;
+                }
+            result["BabyNextCuddleTimeReadble"] = "BabyNextCuddleTime_AbsoluteTimeApprox"; // Misspelled old name.
+            return result;
+        }
+
+        /// <summary>LEGACY MIGRATION (can be removed in the future, see the comment above): returns the new name of a renamed time
+        /// property (for example "LastTimeShearedReadable" -> "LastTimeSheared_AbsoluteTimeApprox"), or the given name if it was not renamed.</summary>
+        public static string? MigrateLegacyPropertyName(string? name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return name;
+            Dictionary<string, string>? legacyNames;
+            lock (_legacyPropertyNamesLock)
+            {
+                if (_legacyPropertyNames == null)
+                    _legacyPropertyNames = BuildLegacyPropertyNames();
+                legacyNames = _legacyPropertyNames;
+            }
+            return (legacyNames.TryGetValue(name, out string? newName) ? newName : name);
+        }
+
+        #endregion
+
         public static void ClearAllPagesFilters()
         {
             PlayerPawnsPage.ClearPageFilters();

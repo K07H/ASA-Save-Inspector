@@ -418,7 +418,13 @@ namespace ASA_Save_Inspector.Pages
             {
                 List<ColumnOrder>? columnsOrder = JsonSerializer.Deserialize<List<ColumnOrder>>(columnsOrderJson);
                 if (columnsOrder != null && columnsOrder.Count > 0)
+                {
+                    // LEGACY MIGRATION (can be removed in the future, see Utils.MigrateLegacyPropertyName): old column names.
+                    foreach (ColumnOrder order in columnsOrder)
+                        if (order != null)
+                            order.HeaderName = Utils.MigrateLegacyPropertyName(order.HeaderName);
                     return columnsOrder;
+                }
             }
             catch (Exception ex)
             {
@@ -596,10 +602,11 @@ namespace ASA_Save_Inspector.Pages
         private Func<T, object?> GetSortKey(string? cleanName)
         {
             string? propertyName = GetPropertyNameFromCleanName(cleanName);
-            // "...Relative" columns are texts ("In 3 minutes", "2 hours ago"): sort them by raw game time instead.
-            if (propertyName != null && propertyName.EndsWith("Relative", StringComparison.Ordinal))
+            // "..._ExactRelativeTime" columns are texts ("In 3 minutes", "2 hours ago"): sort them by raw game time instead.
+            const string relativeTimeSuffix = "_ExactRelativeTime";
+            if (propertyName != null && propertyName.EndsWith(relativeTimeSuffix, StringComparison.Ordinal))
             {
-                PropertyInfo? rawProp = Utils.GetProperty(typeof(T), propertyName.Substring(0, propertyName.Length - "Relative".Length));
+                PropertyInfo? rawProp = Utils.GetProperty(typeof(T), propertyName.Substring(0, propertyName.Length - relativeTimeSuffix.Length));
                 if (rawProp != null && (rawProp.PropertyType == typeof(double?) || rawProp.PropertyType == typeof(double)))
                     return o => rawProp.GetValue(o);
             }
@@ -837,7 +844,14 @@ namespace ASA_Save_Inspector.Pages
             {
                 List<JsonColumnsPreset>? jsonColumnsPresets = JsonSerializer.Deserialize<List<JsonColumnsPreset>>(columnsPresetsJson);
                 if (jsonColumnsPresets != null && jsonColumnsPresets.Count > 0)
+                {
+                    // LEGACY MIGRATION (can be removed in the future, see Utils.MigrateLegacyPropertyName): old column names.
+                    foreach (JsonColumnsPreset preset in jsonColumnsPresets)
+                        if (preset?.Columns != null)
+                            for (int i = 0; i < preset.Columns.Count; i++)
+                                preset.Columns[i] = Utils.MigrateLegacyPropertyName(preset.Columns[i]) ?? preset.Columns[i];
                     _columnsPresets = jsonColumnsPresets;
+                }
             }
             catch (Exception ex)
             {

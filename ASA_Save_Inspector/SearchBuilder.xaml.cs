@@ -1068,6 +1068,16 @@ namespace ASA_Save_Inspector
                 catch (Exception ex) { savedQueriesTxt = null; Logger.Instance.Log($"Failed to read file content at '{_savedQueriesFilePath}'. Exception=[{ex}]", Logger.LogLevel.ERROR); }
                 if (!string.IsNullOrWhiteSpace(savedQueriesTxt))
                     _queries = SearchQueries.FromJson(savedQueriesTxt);
+                // LEGACY MIGRATION (can be removed in the future, see Utils.MigrateLegacyPropertyName): old property names in saved queries.
+                if (_queries?.Queries != null)
+                    foreach (SearchQuery query in _queries.Queries.Values)
+                        if (query?.Parts != null)
+                            foreach (SearchQueryPart part in query.Parts)
+                                if (part != null)
+                                {
+                                    part.PropertyName = Utils.MigrateLegacyPropertyName(part.PropertyName);
+                                    part.PropertyCleanName = Utils.MigrateLegacyPropertyName(part.PropertyCleanName);
+                                }
             }
         }
 

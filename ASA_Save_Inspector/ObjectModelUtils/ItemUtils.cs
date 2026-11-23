@@ -136,37 +136,37 @@ namespace ASA_Save_Inspector.ObjectModel
             return _ownerCryopod;
         }
 
-        public DateTime? CreationTimeReadable
+        public DateTime? CreationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(CreationTime, true); }
             private set { }
         }
 
-        public string? CreationTimeRelative
+        public string? CreationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(CreationTime, true); }
             private set { }
         }
 
-        public DateTime? LastAutoDurabilityDecreaseTimeReadable
+        public DateTime? LastAutoDurabilityDecreaseTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastAutoDurabilityDecreaseTime, true); }
             private set { }
         }
 
-        public string? LastAutoDurabilityDecreaseTimeRelative
+        public string? LastAutoDurabilityDecreaseTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastAutoDurabilityDecreaseTime, true); }
             private set { }
         }
 
-        public DateTime? LastEnterStasisTimeReadable
+        public DateTime? LastEnterStasisTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastEnterStasisTime, true); }
             private set { }
         }
 
-        public string? LastEnterStasisTimeRelative
+        public string? LastEnterStasisTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastEnterStasisTime, true); }
             private set { }
@@ -176,73 +176,73 @@ namespace ASA_Save_Inspector.ObjectModel
         /// a timestamp of this map (ex: 4800, 7200 or 60000: durations or default values, found on real items whose NextSpoilingTime is valid).</summary>
         private bool IsLastSpoilingTimeUsable() => !(bIsEngram == true || bIsBlueprint == true) && !Utils.IsTooSmallToBeGameTime(LastSpoilingTime);
 
-        public DateTime? LastSpoilingTimeReadable
+        public DateTime? LastSpoilingTime_AbsoluteTimeApprox
         {
             get { return (IsLastSpoilingTimeUsable() ? Utils.GetDateTimeFromGameTime(LastSpoilingTime, true) : null); }
             private set { }
         }
 
-        public string? LastSpoilingTimeRelative
+        public string? LastSpoilingTime_ExactRelativeTime
         {
             get { return (IsLastSpoilingTimeUsable() ? Utils.GetRelativeTimeStrFromGameTime(LastSpoilingTime, true) : null); }
             private set { }
         }
 
-        public DateTime? LastTorchDurabilityLossTimeReadable
+        public DateTime? LastTorchDurabilityLossTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastTorchDurabilityLossTime, true); }
             private set { }
         }
 
-        public string? LastTorchDurabilityLossTimeRelative
+        public string? LastTorchDurabilityLossTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastTorchDurabilityLossTime, true); }
             private set { }
         }
 
-        public DateTime? LastUseTimeReadable
+        public DateTime? LastUseTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(LastUseTime, true); }
             private set { }
         }
 
-        public string? LastUseTimeRelative
+        public string? LastUseTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(LastUseTime, true); }
             private set { }
         }
 
-        public DateTime? NextCraftCompletionTimeReadable
+        public DateTime? NextCraftCompletionTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NextCraftCompletionTime); }
             private set { }
         }
 
-        public string? NextCraftCompletionTimeRelative
+        public string? NextCraftCompletionTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NextCraftCompletionTime); }
             private set { }
         }
 
-        public DateTime? NextSpoilingTimeReadable
+        public DateTime? NextSpoilingTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(NextSpoilingTime); }
             private set { }
         }
 
-        public string? NextSpoilingTimeRelative
+        public string? NextSpoilingTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(NextSpoilingTime); }
             private set { }
         }
 
-        public DateTime? OriginalCreationTimeReadable
+        public DateTime? OriginalCreationTime_AbsoluteTimeApprox
         {
             get { return Utils.GetDateTimeFromGameTime(OriginalCreationTime); }
             private set { }
         }
 
-        public string? OriginalCreationTimeRelative
+        public string? OriginalCreationTime_ExactRelativeTime
         {
             get { return Utils.GetRelativeTimeStrFromGameTime(OriginalCreationTime); }
             private set { }
