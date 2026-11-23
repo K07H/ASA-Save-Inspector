@@ -1,4 +1,5 @@
 ﻿import base64
+import datetime
 import faulthandler
 import json
 import math
@@ -787,6 +788,13 @@ if __name__ == '__main__':
         nb_workers = max(1, int(forced_nb_workers))
         print(f"Number of workers forced to {nb_workers}.", flush=True)
 
+    # Last write time of the .ark file = when the server wrote this save (in UTC, ISO 8601).
+    try:
+        save_file_last_write_time_utc: Optional[str] = datetime.datetime.fromtimestamp(os.path.getmtime(save_path), tz=datetime.timezone.utc).isoformat()
+    except OSError as ex:
+        save_file_last_write_time_utc = None
+        print(f"Warning: unable to read the last write time of the save file: {ex}", flush=True)
+
     print('Loading ASA save...', flush=True)
     start = time.time()
 
@@ -798,7 +806,7 @@ if __name__ == '__main__':
     arkparse_save.initialize()
 
     end = time.time()
-    print('ASA save loaded (time spent: ' + human_readable_time(end - start) + ').', flush=True)
+    print(f"ASA save loaded (time spent: {human_readable_time(end - start)}).", flush=True)
 
     print('Parsing game objects...', flush=True)
     start = time.time()
@@ -880,7 +888,8 @@ if __name__ == '__main__':
     save_info = { "MapName": arkparse_save.save_context.map_name,
                   "GameTime": arkparse_save.save_context.game_time,
                   "CurrentDay": arkparse_save.save_context.current_day,
-                  "CurrentTime": arkparse_save.save_context.current_time }
+                  "CurrentTime": arkparse_save.save_context.current_time,
+                  "SaveFileLastWriteTimeUtc": save_file_last_write_time_utc }
 
     parsed_result = asi_parse_classic(arkparse_save, custom_bps_dinos, custom_bps_items, custom_bps_structures, debug_logging)
 
@@ -913,7 +922,7 @@ if __name__ == '__main__':
         failed_to_parse.sort()
 
     end = time.time()
-    print('Parsed game objects (time spent: ' + human_readable_time(end - start) + ').', flush=True)
+    print(f"Parsed game objects (time spent: {human_readable_time(end - start)}).", flush=True)
 
     all_players = []
     all_tribes = []
@@ -925,7 +934,7 @@ if __name__ == '__main__':
         all_players, all_tribes = players_and_tribes_to_json(player_api, pawn_objects)
 
         players_and_tribes_end = time.time()
-        print('Parsed players and tribes (time spent: ' + human_readable_time(players_and_tribes_end - players_and_tribes_start) + ').', flush=True)
+        print(f"Parsed players and tribes (time spent: {human_readable_time(players_and_tribes_end - players_and_tribes_start)}).", flush=True)
 
     # Printed after the players & tribes step, so that its errors are included.
     ERRORS.print_summary()
@@ -958,7 +967,7 @@ if __name__ == '__main__':
         write_json_file(export_path / "tribes.json", all_tribes)
 
     end = time.time()
-    print('JSON files created (time spent: ' + human_readable_time(end - start) + ').', flush=True)
+    print(f"JSON files created (time spent: {human_readable_time(end - start)}).", flush=True)
 
     # Worker processes (processes mode only) have already finished: they are joined (and killed if they are stuck).
     for process in processes:

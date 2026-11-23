@@ -154,6 +154,8 @@ namespace ASA_Save_Inspector.Pages
         public double? GameTime { get; set; } = null;
         public int? CurrentDay { get; set; } = null;
         public double? CurrentTime { get; set; } = null;
+        /// <summary>Last write time of the .ark file when it was extracted. Written by asi_export_fast.py, UTC. Null for older extractions.</summary>
+        public DateTimeOffset? SaveFileLastWriteTimeUtc { get; set; } = null;
         public DateTime? SaveDateTime { get; set; } = null;
     }
 
@@ -2418,10 +2420,19 @@ namespace ASA_Save_Inspector.Pages
                         _saveFileData = JsonSerializer.Deserialize<SaveFileInfo>(json, _jsonReadOptions);
                         if (_saveFileData != null)
                         {
-                            DateTime dt = DateTime.Now;
-                            if (File.Exists(_selectedJsonExportProfile.SaveFilePath))
-                                dt = new FileInfo(_selectedJsonExportProfile.SaveFilePath).LastWriteTime;
-                            _saveFileData.SaveDateTime = dt;
+                            if (_saveFileData.SaveFileLastWriteTimeUtc != null && _saveFileData.SaveFileLastWriteTimeUtc.HasValue)
+                            {
+                                // Last write time of the .ark file, frozen at extraction time by ArkParse.
+                                _saveFileData.SaveDateTime = _saveFileData.SaveFileLastWriteTimeUtc.Value.LocalDateTime;
+                            }
+                            else
+                            {
+                                // Extraction made before SaveFileLastWriteTimeUtc existed (fall back to previous behavior: current last write time of the .ark file).
+                                DateTime dt = DateTime.Now;
+                                if (File.Exists(_selectedJsonExportProfile.SaveFilePath))
+                                    dt = new FileInfo(_selectedJsonExportProfile.SaveFilePath).LastWriteTime;
+                                _saveFileData.SaveDateTime = dt;
+                            }
                         }
                     }
                     catch (Exception ex)
