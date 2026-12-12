@@ -414,7 +414,7 @@ namespace ASA_Save_Inspector
             }
             catch (Exception ex)
             {
-                Logger.Instance.Log($"Exception caught in LoadMapsInfo. Exception=[{ex}]", Logger.LogLevel.ERROR);
+                Logger.Instance.Log($"Exception caught in UpdateMapsInfo. Exception=[{ex}]", Logger.LogLevel.ERROR);
                 return false;
             }
         }
@@ -480,6 +480,16 @@ namespace ASA_Save_Inspector
                         Logger.Instance.Log($"Map '{preconfig.MapName}' was missing or incorrectly formatted inside 'maps_info.json'. JSON file has been updated.", Logger.LogLevel.WARNING);
                     }
                 }
+
+            // "Unknown" must always be the last map in menus.
+            int unknownIndex = jsonMapsInfo.FindIndex(m => m != null && string.Compare(m.MapName, "Unknown", StringComparison.InvariantCultureIgnoreCase) == 0);
+            if (unknownIndex >= 0 && unknownIndex != jsonMapsInfo.Count - 1)
+            {
+                ArkMapInfo unknownMap = jsonMapsInfo[unknownIndex];
+                jsonMapsInfo.RemoveAt(unknownIndex);
+                jsonMapsInfo.Add(unknownMap);
+                requiresUpdate = true;
+            }
 
             Utils._allMaps = jsonMapsInfo;
             return (requiresUpdate ? UpdateMapsInfo() : true);

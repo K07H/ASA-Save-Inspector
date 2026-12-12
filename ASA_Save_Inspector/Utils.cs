@@ -303,6 +303,22 @@ namespace ASA_Save_Inspector
                     PlayableMaxZ = 404392.0
                 }
             },
+            new ArkMapInfo() { MapName = "Dragontopia", MinimapFilename = "Dragontopia_Minimap_Margin.jpg", Bounds = new MapBounds()
+                {
+                    OriginMinX = -1900000.0,
+                    OriginMinY = -1900000.0,
+                    OriginMinZ = -500000.0,
+                    OriginMaxX = 1899999.0,
+                    OriginMaxY = 1900000.0,
+                    OriginMaxZ = 500000.0,
+                    PlayableMinX = -1900000.0,
+                    PlayableMinY = -1900000.0,
+                    PlayableMinZ = -500000.0,
+                    PlayableMaxX = 1899999.0,
+                    PlayableMaxY = 1900000.0,
+                    PlayableMaxZ = 500000.0
+                }
+            },
             new ArkMapInfo() { MapName = "Unknown", MinimapFilename = "TheIsland_Minimap_Margin.jpg", Bounds = new MapBounds()
                 {
                     OriginMinX = -342900.0,

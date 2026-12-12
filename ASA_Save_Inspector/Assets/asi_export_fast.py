@@ -50,9 +50,12 @@ BLUEPRINTS_TO_SKIP: list[str] = [ "/ByteArrayObject",
                                   "Engine.BlockingVolume",
                                   "Engine.MaterialInstanceConstant",
                                   "InstancedFoliageActor",
+                                  "InstancedStaticMeshComponent",
                                   "NPCZoneManager",
                                   "NPCZoneVolume",
                                   "MissionManager_LC_Overworld_Base",
+                                  "MissionManager_DT_Outpost_",
+                                  "MissionDispatcher_DT_",
                                   "PrimalPersistentWorldData",
                                   "PrimalInventory",
                                   "GargoyleHarvestComponent_",
@@ -155,7 +158,7 @@ def matches_additional_blueprints(blueprint: str, additional_blueprints: tuple) 
 def is_dino_class(blueprint: str) -> bool:
     if is_no_export_class(blueprint):
         return False
-    if ("_Character_" in blueprint or "_Char_" in blueprint) and ("Dino" in blueprint or "Creature" in blueprint):
+    if ("_Character_" in blueprint or "_Char_" in blueprint) and ("Dino" in blueprint or "Creature" in blueprint or "Dragontopia/Dragons/" in blueprint):
         return True
     return "/Raft_BP.Raft_BP" in blueprint \
             or "/Raft/MotorRaft_BP.MotorRaft_BP" in blueprint \
@@ -165,6 +168,7 @@ def is_dino_class(blueprint: str) -> bool:
             or "MicrobeSwarmChar_BP.MicrobeSwarmChar_BP_C" in blueprint \
             or "BrigShipBP.BrigShipBP_C" in blueprint \
             or "SloopShipBP.SloopShipBP_C" in blueprint \
+            or "SloopAirShipBP.SloopAirShipBP_C" in blueprint \
             or "GalleonShipBP.GalleonShipBP_C" in blueprint \
             or "TriremeShipBP.TriremeShipBP_C" in blueprint \
             or "TriremeShipPlayerFollowingBP.TriremeShipPlayerFollowingBP_C" in blueprint \

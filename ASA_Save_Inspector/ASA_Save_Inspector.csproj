@@ -22,6 +22,7 @@
     <Content Remove="Assets\Aberration_Minimap_Margin.jpg" />
     <Content Remove="Assets\Astraeos_Minimap_Margin.jpg" />
     <Content Remove="Assets\ClubArk_Minimap_Margin.jpg" />
+    <Content Remove="Assets\Dragontopia_Minimap_Margin.jpg" />
     <Content Remove="Assets\Extinction_Minimap_Margin.jpg" />
     <Content Remove="Assets\Genesis1Biomes_Minimap_Margin.jpg" />
     <Content Remove="Assets\Genesis1Ocean_Minimap_Margin.jpg" />
@@ -87,6 +88,7 @@
     <EmbeddedResource Include="Assets\ClubArk_Minimap_Margin.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="Assets\Dragontopia_Minimap_Margin.jpg" />
     <EmbeddedResource Include="Assets\Extinction_Minimap_Margin.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
