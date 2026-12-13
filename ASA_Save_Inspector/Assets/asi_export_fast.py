@@ -892,6 +892,15 @@ if __name__ == '__main__':
             nb_hibernated: int = arkparse_save.register_hibernated_objects()
             if nb_hibernated > 0:
                 print(f"Found {nb_hibernated} hibernated objects.", flush=True)
+            # A store that could not be read entirely is reported (ArkParse keeps what could be read).
+            hibernation_store = arkparse_save.get_hibernation_store()
+            if getattr(hibernation_store, "found", False) and not getattr(hibernation_store, "is_complete", True):
+                if hibernation_store.read_error is not None:
+                    ERRORS.add("hibernation store not read entirely (hibernated structures are missing)", hibernation_store.error_summary())
+                for record_index, error in hibernation_store.object_errors.items():
+                    ERRORS.add("hibernated object failed to read (not exported)", f"Hibernated object (record {record_index}): {error}")
+                for record_index, errors in hibernation_store.property_errors.items():
+                    ERRORS.add("hibernated object with unreadable or inconsistent values", f"Hibernated object (record {record_index}): {'; '.join(errors)}")
         except Exception as ex:
             ERRORS.add("hibernation store failed to read", f"Exception caught when reading the hibernation store: {ex}")
 
