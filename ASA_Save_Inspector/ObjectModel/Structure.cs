@@ -82,6 +82,7 @@
         public bool? bIsFoundation { get; set; }
         public bool? bIsFrameHidden { get; set; }
         public bool? bIsHarvestingMode { get; set; }
+        public bool? bIsHibernated { get; set; }
         public bool? bIsInitialItem { get; set; }
         public bool? bIsLocked { get; set; }
         public bool? bIsPinLocked { get; set; }

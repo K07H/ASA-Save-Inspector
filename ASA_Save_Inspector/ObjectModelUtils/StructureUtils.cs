@@ -56,6 +56,7 @@ namespace ASA_Save_Inspector.ObjectModelUtils
             { "bHasFuel", "Has Fuel" },
             { "bIsFertilized", "Fertilized" },
             { "bIsFoundation", "Foundation" },
+            { "bIsHibernated", "Hibernated" },
             { "bIsLocked", "Locked" },
             { "bIsPinLocked", "Pin Locked" },
             { "bIsPowered", "Powered" },

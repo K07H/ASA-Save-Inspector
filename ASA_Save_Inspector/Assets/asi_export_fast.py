@@ -167,6 +167,7 @@ def is_dino_class(blueprint: str) -> bool:
             or "InsectSwarmChar_BP.InsectSwarmChar_BP_C" in blueprint \
             or "MicrobeSwarmChar_BP.MicrobeSwarmChar_BP_C" in blueprint \
             or "BrigShipBP.BrigShipBP_C" in blueprint \
+            or "BrigAirShipBP.BrigAirShipBP_C" in blueprint \
             or "SloopShipBP.SloopShipBP_C" in blueprint \
             or "SloopAirShipBP.SloopAirShipBP_C" in blueprint \
             or "GalleonShipBP.GalleonShipBP_C" in blueprint \
@@ -205,6 +206,7 @@ def is_item_class(blueprint: str) -> bool:
     if is_no_export_class(blueprint):
         return False
     return "/DroppedItemGeneric" in blueprint or \
+            "/DroppedItem_GachaPod." in blueprint or \
             "Egg_Wyvern_Fertilized" in blueprint or \
             "/PrimalItem_" in blueprint or \
             "/PrimalItemAmmo_" in blueprint or \
@@ -882,6 +884,16 @@ if __name__ == '__main__':
             arkparse_save.all_classes.append(parsed["class"])
         processes_results[i] = []
     del processes_results
+
+    # Building pieces the game took out of the world are not in the game table but in the
+    # hibernation store of the save (read by ArkParse versions that have register_hibernated_objects).
+    if hasattr(arkparse_save, "register_hibernated_objects"):
+        try:
+            nb_hibernated: int = arkparse_save.register_hibernated_objects()
+            if nb_hibernated > 0:
+                print(f"Found {nb_hibernated} hibernated objects.", flush=True)
+        except Exception as ex:
+            ERRORS.add("hibernation store failed to read", f"Exception caught when reading the hibernation store: {ex}")
 
     game_time = read_game_time(day_cycle_objects)
     if game_time is not None:

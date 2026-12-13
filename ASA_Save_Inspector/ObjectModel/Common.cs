@@ -7,6 +7,7 @@ namespace ASA_Save_Inspector.ObjectModel
     public class TypeStringValue : IComparable, IComparable<TypeStringValue>
     {
         public string? type { get; set; }
+        [JsonConverter(typeof(SingleOrArrayStringConverter))]
         public string? value { get; set; }
 
         public int CompareTo(object? obj) => string.Compare(this.ToString(), (obj != null ? obj.ToString() : string.Empty));

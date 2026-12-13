@@ -10,7 +10,7 @@ namespace ASA_Save_Inspector
     {
         public static Dictionary<string, string> Names = new Dictionary<string, string>()
         {
-            { "Version", "4.1" },
+            { "Version", "4.2" },
             { "ZombieWyvern_Character_BP_Poison", "Zombie Poison Wyvern" },
             { "ZombieWyvern_Character_BP_Lightning", "Zombie Lightning Wyvern" },
             { "ZombieWyvern_Character_BP_Fire", "Zombie Fire Wyvern" },
@@ -623,6 +623,7 @@ namespace ASA_Save_Inspector
             { "BunnyOviraptor_Character_BP", "Bunny Oviraptor" },
             { "BrigShipPlayerFollowingBP", "Brigantine Ship (Following Player)" },
             { "BrigShipBP", "Brigantine Ship" },
+            { "BrigAirShipBP", "Brigantine (Airship)" },
             { "BrainSlug_Character_BP", "Noglin" },
             { "BossBat_Character_BP", "Gigadesmodus" },
             { "Boss_Gorgon_Character_BP_Medium", "Natrix (Beta)" },
